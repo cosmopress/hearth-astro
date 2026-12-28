@@ -1,0 +1,6 @@
+---
+import hours from '../data/hours.json';
+---
+<dl class="hours">
+  {hours.map(row => <div><dt>{row.days}</dt><dd>{row.time}</dd></div>)}
+</dl>

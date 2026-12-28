@@ -1,0 +1,37 @@
+---
+import { Image } from 'astro:assets';
+import shop from '../assets/shop.webp';
+import Hours from '../components/Hours.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import faqs from '../data/faqs.json';
+import { siteConfig } from '../site.config';
+
+const { street, city, phone, email, directionsText } = siteConfig.contact;
+const directions = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(street + ', ' + city);
+const photoSizes = '(max-width: 48rem) 92vw, 48vw';
+---
+<BaseLayout title="Visit us" description="Find the bakery, check opening hours and talk to us about an order." image={shop.src}>
+  <section class="split story" id="contact">
+    <div>
+      <p class="label">Hours &amp; directions</p>
+      <h1>Visit us.</h1>
+      <p>Look for the striped awning and the bench by the window.</p>
+      <address>
+        <strong>{street}, {city}</strong>
+        <a href={'tel:' + phone.replace(/[^+0-9]/g, '')}>{phone}</a>
+        <a href={'mailto:' + email}>{email}</a>
+      </address>
+      <Hours />
+      <a class="button" href={directions}>{directionsText} ↗</a>
+    </div>
+    <Image src={shop} alt="The bakery entrance, with a green striped awning and a long wooden bench." width={740} sizes={photoSizes} priority />
+  </section>
+  <section class="chapter faq" id="faqs">
+    <h2>Before you visit</h2>
+    <div>
+      {faqs.map(item => (
+        <details><summary>{item.question}</summary><p>{item.answer}</p></details>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

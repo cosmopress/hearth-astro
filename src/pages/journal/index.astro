@@ -1,0 +1,15 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import JournalList from '../../components/JournalList.astro';
+import { published } from '../../lib/journal';
+const posts = await published();
+---
+<BaseLayout title="Journal" description="Notes from behind the bakery counter.">
+  <header class="intro" id="journal">
+    <p class="label">Behind the counter</p>
+    <h1>Journal.</h1>
+    <p>A place for the stories we never quite finish telling over the espresso machine.</p>
+  </header>
+  <JournalList {posts} />
+  {!posts.length && <p>New stories coming soon.</p>}
+</BaseLayout>

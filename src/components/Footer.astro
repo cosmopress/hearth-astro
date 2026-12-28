@@ -1,0 +1,29 @@
+---
+import { siteConfig } from '../site.config';
+import { footerLinks, socialLinks } from '../navigation';
+import { sitePath } from '../lib/paths';
+import Hours from './Hours.astro';
+const { street, city, email, phone } = siteConfig.contact;
+---
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="wordmark" href={sitePath('/')}>{siteConfig.title}</a>
+        <address>
+          <a href={sitePath('/visit/')}>{street}, {city}</a>
+          <a href={'mailto:' + email}>{email}</a>
+          <a href={'tel:' + phone.replace(/[^+0-9]/g, '')}>{phone}</a>
+        </address>
+      </div>
+      <div><h2 class="label">Opening hours</h2><Hours /></div>
+      <nav aria-label="Footer">
+        {footerLinks.map(link => <a href={sitePath(link.href)}>{link.text}</a>)}
+      </nav>
+    </div>
+    <div class="fine">
+      <span>© {new Date().getUTCFullYear()} {siteConfig.author || siteConfig.title}</span>
+      {socialLinks.map(link => <a href={sitePath(link.href)}>{link.text} ↗</a>)}
+    </div>
+  </div>
+</footer>

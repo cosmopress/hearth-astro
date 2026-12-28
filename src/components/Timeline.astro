@@ -1,0 +1,18 @@
+---
+interface Props {
+  id: string;
+  title: string;
+  items: { time: string; heading: string; text: string }[];
+}
+const { id, title, items } = Astro.props;
+---
+<section {id} class="chapter">
+  <h2>{title}</h2>
+  <ol class="timeline" role="list">
+    {items.map(item => <li>
+      <span class="label">{item.time}</span>
+      <h3>{item.heading}</h3>
+      <p>{item.text}</p>
+    </li>)}
+  </ol>
+</section>

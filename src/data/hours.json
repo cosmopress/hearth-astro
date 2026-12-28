@@ -1,0 +1,14 @@
+[
+  {
+    "days": "Monday",
+    "time": "Closed"
+  },
+  {
+    "days": "Tuesday – Friday",
+    "time": "7 am – 4 pm"
+  },
+  {
+    "days": "Saturday & Sunday",
+    "time": "8 am – 3 pm"
+  }
+]

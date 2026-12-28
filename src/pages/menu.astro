@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Offerings from '../components/Offerings.astro';
+import offerings from '../data/offerings.json';
+import { sitePath } from '../lib/paths';
+
+const groups = Map.groupBy(offerings, item => item.category.trim());
+---
+<BaseLayout title="Menu" description="Our bread, pastries, coffee and tea.">
+  <header class="intro" id="menu">
+    <p class="label">From the oven &amp; the bar</p>
+    <h1>Our menu.</h1>
+    <p>We bake in small batches. The selection changes with the season and a few things sell out by lunch.</p>
+  </header>
+  {[...groups].map(([category, items]) => (
+    <section class="menu-section">
+      <h2>{category}</h2>
+      <Offerings {items} />
+    </section>
+  ))}
+  <section class="callout" id="orders">
+    <h2>Feeding a crowd?</h2>
+    <p>We can set aside loaves or pack a box of pastries for your table. Give us three days to plan the bake.</p>
+    <a href={sitePath('/visit/#contact')} class="button">Get in touch ↗</a>
+  </section>
+</BaseLayout>

@@ -1,0 +1,69 @@
+---
+import { Image } from 'astro:assets';
+import counter from '../assets/counter.webp';
+import shop from '../assets/shop.webp';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Offerings from '../components/Offerings.astro';
+import Hours from '../components/Hours.astro';
+import JournalList from '../components/JournalList.astro';
+import offerings from '../data/offerings.json';
+import testimonials from '../data/testimonials.json';
+import { siteConfig } from '../site.config';
+import { sitePath } from '../lib/paths';
+import { published } from '../lib/journal';
+
+const featured = offerings.filter(item => item.featured);
+const posts = (await published()).slice(0, Math.max(0, siteConfig.journal.postsOnHome));
+const heroSizes = '(max-width: 48rem) 92vw, (max-width: 90rem) 51vw, 735px';
+const shopSizes = '(max-width: 48rem) 92vw, 42vw';
+---
+<BaseLayout image={counter.src}>
+  <section class="hero" id="welcome">
+    <div>
+      <p class="label">Neighbourhood bakery &amp; café</p>
+      <h1>Daily bread. <em>Good coffee.</em></h1>
+      <p>Slow-fermented loaves, buttery pastries and coffee to stay for. Baked and brewed here every morning.</p>
+      <div class="actions">
+        <a class="button" href={sitePath('/menu/')}>Explore the menu</a>
+        <a class="link" href={sitePath('/visit/')}>Plan a visit ↗</a>
+      </div>
+    </div>
+    <Image src={counter} alt="Golden croissants on a lined bakery tray beside a cup of espresso." width={810} sizes={heroSizes} priority />
+  </section>
+
+  <section class="chapter" id="favourites" hidden={!featured.length}>
+    <div class="headline">
+      <h2>Counter favourites</h2>
+      <a class="link" href={sitePath('/menu/')}>Full menu →</a>
+    </div>
+    <Offerings items={featured} />
+  </section>
+
+  <section class="split visit-panel" id="hours">
+    <Image src={shop} alt="A bench, small tables and chairs under the bakery’s striped awning." width={650} sizes={shopSizes} />
+    <div>
+      <p class="label">{siteConfig.contact.street} · {siteConfig.contact.city}</p>
+      <h2>Pull up a chair.</h2>
+      <Hours />
+      <a class="link" href={sitePath('/visit/')}>Find the bakery ↗</a>
+    </div>
+  </section>
+
+  {siteConfig.bakery.showTestimonials && testimonials.length > 0 && (
+    <section class="quotes" id="regulars" aria-label="Our regulars">
+      {testimonials.map(item => (
+        <figure><blockquote>“{item.quote}”</blockquote><figcaption class="label">{item.name}</figcaption></figure>
+      ))}
+    </section>
+  )}
+
+  {posts.length > 0 && (
+    <section id="journal" class="chapter">
+      <div class="headline">
+        <h2>From the journal</h2>
+        <a class="link" href={sitePath('/journal/')}>All stories →</a>
+      </div>
+      <JournalList {posts} heading="h3" />
+    </section>
+  )}
+</BaseLayout>

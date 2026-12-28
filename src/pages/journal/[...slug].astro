@@ -1,0 +1,36 @@
+---
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { postInfo, published } from '../../lib/journal';
+import { sitePath } from '../../lib/paths';
+
+export async function getStaticPaths() {
+  const posts = await published();
+  return posts.map(post => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { title, description, heroImage, heroImageAlt, heroImageCaption, tags, category } = post.data;
+const { Content } = await render(post);
+---
+<BaseLayout {title} {description} type="article" image={heroImage?.src} imageAlt={heroImageAlt}>
+  <article class="reading">
+    <header class="intro">
+      <a class="link" href={sitePath('/journal/')}>← Journal</a>
+      <h1>{title}</h1>
+      <p class="label">{category} · {postInfo(post)}</p>
+      {description && <p>{description}</p>}
+    </header>
+    {heroImage && (
+      <figure>
+        <Image src={heroImage} alt={heroImageAlt ?? ''} width={920} sizes="(max-width: 64rem) 92vw, 57rem" priority />
+        {heroImageCaption && <figcaption>{heroImageCaption}</figcaption>}
+      </figure>
+    )}
+    <div class="prose">
+      <Content />
+    </div>
+    {tags.length > 0 && <p class="label">{tags.join(' · ')}</p>}
+  </article>
+</BaseLayout>

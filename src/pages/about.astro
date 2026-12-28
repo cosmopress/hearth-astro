@@ -1,0 +1,27 @@
+---
+import { Image } from 'astro:assets';
+import baker from '../assets/baker.webp';
+import Timeline from '../components/Timeline.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { sitePath } from '../lib/paths';
+
+const routine = [
+  { time: '4 am', heading: 'Light the oven', text: 'The first loaves come out of the cooler after a long, quiet night. We score the tops and slide them onto the hot stone.' },
+  { time: '6 am', heading: 'Fill the trays', text: 'The knots get a last brush of butter. Someone cracks the back door to let out the steam.' },
+  { time: '7 am', heading: 'Dial in the coffee', text: 'We pull a few shots, taste them together and settle on a grind for the morning.' },
+];
+const photoSizes = '(max-width: 48rem) 92vw, 48vw';
+---
+<BaseLayout title="Our story" description="How a Saturday bread table grew into a neighbourhood bakery." image={baker.src}>
+  <section class="split story" id="beginnings">
+    <div>
+      <p class="label">Our story</p>
+      <h1>It started with a folding table.</h1>
+      <p>On Saturdays we used to carry twelve loaves down the stairs from our apartment and set them out on the pavement. A neighbour brought a pot of coffee. Another brought two chairs.</p>
+      <p>When the old tailor’s shop came up for rent, we moved the table inside. It’s still here, just behind the counter, covered in a thin layer of flour.</p>
+      <a href={sitePath('/journal/')} class="link">Read our journal →</a>
+    </div>
+    <Image src={baker} alt="A baker shaping a round loaf by hand beside a row of proofing baskets." width={740} sizes={photoSizes} priority />
+  </section>
+  <Timeline id="routine" title="Before the doors open" items={routine} />
+</BaseLayout>

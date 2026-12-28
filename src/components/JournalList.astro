@@ -1,0 +1,16 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { postInfo, postPath } from '../lib/journal';
+interface Props {
+  posts: CollectionEntry<'journal'>[];
+  heading?: 'h2' | 'h3';
+}
+const { posts, heading: Heading = 'h2' } = Astro.props;
+---
+{posts.map(post => (
+  <a class="entry" href={postPath(post.id)}>
+    <span class="label">{post.data.category}</span>
+    <Heading>{post.data.title}</Heading>
+    <span>{postInfo(post)} ↗</span>
+  </a>
+))}

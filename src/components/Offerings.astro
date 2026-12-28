@@ -1,0 +1,18 @@
+---
+import { siteConfig } from '../site.config';
+interface Props {
+  items: { name: string; price: string; description: string }[];
+}
+const { items } = Astro.props;
+---
+<ul class="dishes" role="list">
+  {items.map(item => (
+    <li>
+      <div class="dish">
+        <h3>{item.name}</h3>
+        {siteConfig.bakery.showPrices && item.price && <span>{item.price}</span>}
+      </div>
+      <p>{item.description}</p>
+    </li>
+  ))}
+</ul>

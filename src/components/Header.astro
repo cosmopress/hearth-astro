@@ -1,0 +1,41 @@
+---
+import Sun from '../assets/Sun.svg';
+import { sitePath } from '../lib/paths';
+import { headerLinks } from '../navigation';
+import { siteConfig } from '../site.config';
+
+interface Link { text: string; href?: string; children?: Link[] }
+const links: Link[] = headerLinks;
+const current = Astro.url.pathname.replace(/\/$/, '');
+function active(href: string) {
+  const path = sitePath(href).replace(/\/$/, '');
+  if (current === path) return 'page';
+  if (path && current.startsWith(path + '/')) return 'location';
+}
+---
+
+<header class="site-header wrap">
+  <a class="wordmark" href={sitePath('/')}>
+    <Sun aria-hidden="true" />
+    {siteConfig.title}
+  </a>
+  <nav aria-label="Main navigation">
+    <ul role="list">
+      {links.map(({ text, href, children }) => (
+        <li>
+          {children?.length ? (
+            <details class="submenu">
+              <summary>{text}</summary>
+              <ul role="list">
+                {href && <li><a href={sitePath(href)}>{text}</a></li>}
+                {children.map(child => child.href && (
+                  <li><a href={sitePath(child.href)} aria-current={active(child.href)}>{child.text}</a></li>
+                ))}
+              </ul>
+            </details>
+          ) : href && <a href={sitePath(href)} aria-current={active(href)}>{text}</a>}
+        </li>
+      ))}
+    </ul>
+  </nav>
+</header>

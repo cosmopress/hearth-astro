@@ -1,0 +1,18 @@
+[
+  {
+    "question": "Can you set a loaf aside for me?",
+    "answer": "Call the shop after opening and we’ll check the shelf. We can hold a loaf until half an hour before closing."
+  },
+  {
+    "question": "Do you take larger orders?",
+    "answer": "Email us at least three days ahead with the date, quantities and a pickup time. We’ll reply to confirm what we can bake."
+  },
+  {
+    "question": "Is there room to sit?",
+    "answer": "There are a few tables inside and a long bench under the awning. Seats are first come, first served."
+  },
+  {
+    "question": "Can I bring my own cup?",
+    "answer": "Yes, just hand us your clean cup when you order. We’ll make your drink in it."
+  }
+]

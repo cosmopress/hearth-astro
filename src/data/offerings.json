@@ -1,0 +1,65 @@
+[
+  {
+    "category": "Bread",
+    "name": "Country sourdough",
+    "description": "Stone-ground wheat, a little rye and a deep brown crust.",
+    "price": "$9",
+    "featured": true
+  },
+  {
+    "category": "Bread",
+    "name": "Seeded tin loaf",
+    "description": "Toasted sunflower, flax and sesame. Slices beautifully for toast.",
+    "price": "$10",
+    "featured": false
+  },
+  {
+    "category": "Bread",
+    "name": "Rosemary focaccia",
+    "description": "Olive oil, garden rosemary and flaky sea salt. Sold by the square.",
+    "price": "$5",
+    "featured": false
+  },
+  {
+    "category": "Pastries",
+    "name": "Butter croissant",
+    "description": "Cultured butter folded through a slow, overnight dough.",
+    "price": "$4.50",
+    "featured": true
+  },
+  {
+    "category": "Pastries",
+    "name": "Pear & almond tart",
+    "description": "Frangipane, poached pears and a thin apricot glaze.",
+    "price": "$6.50",
+    "featured": false
+  },
+  {
+    "category": "Pastries",
+    "name": "Cardamom knot",
+    "description": "Hand-twisted with crushed green cardamom and brown sugar.",
+    "price": "$5",
+    "featured": false
+  },
+  {
+    "category": "Coffee & tea",
+    "name": "Flat white",
+    "description": "A double shot of espresso with silky steamed milk.",
+    "price": "$4.75",
+    "featured": true
+  },
+  {
+    "category": "Coffee & tea",
+    "name": "Filter coffee",
+    "description": "A changing single origin, brewed in small batches.",
+    "price": "$3.50",
+    "featured": false
+  },
+  {
+    "category": "Coffee & tea",
+    "name": "London fog",
+    "description": "Earl Grey, house vanilla syrup and steamed milk.",
+    "price": "$5",
+    "featured": false
+  }
+]
